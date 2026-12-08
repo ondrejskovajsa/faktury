@@ -3,9 +3,239 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Faktury – Ondřej Skovajsa</title>
-  <meta name="robots" content="noindex">
-  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0c;color:#ededee;font:16px system-ui,sans-serif}a{color:#8d8d94}</style>
+  <title>Faktury – jednoduchá fakturace zdarma v prohlížeči</title>
+  <meta name="description" content="Vystavte fakturu za minutu: QR platba, doplnění firmy z ARES podle IČO, plátce i neplátce DPH, tisk do PDF a archiv faktur. Zdarma a bez registrace, data zůstávají ve vašem prohlížeči.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://faktury.ondrejskovajsa.cz/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://faktury.ondrejskovajsa.cz/">
+  <meta property="og:title" content="Faktury – fakturace zdarma v prohlížeči">
+  <meta property="og:description" content="QR platba, ARES, DPH, PDF. Bez registrace, data zůstávají u vás.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
 </head>
-<body><p>Faktury – připravuje se. <a href="https://ondrejskovajsa.cz/">ondrejskovajsa.cz</a></p></body>
+<body>
+  <header class="top">
+    <a class="brand" href="https://ondrejskovajsa.cz/">← ondrejskovajsa.cz</a>
+    <div class="top-row">
+      <h1>Faktury</h1>
+      <nav class="tabs" aria-label="Sekce">
+        <button type="button" data-view="edit" class="on">Faktura</button>
+        <button type="button" data-view="list">Přehled <span class="badge" id="countBadge">0</span></button>
+        <button type="button" data-view="settings">Moje údaje</button>
+      </nav>
+    </div>
+    <p class="lead">Vystavte fakturu s QR platbou a uložte ji jako PDF. Bez registrace. Všechno se ukládá jen ve vašem prohlížeči a nikam se neodesílá.</p>
+  </header>
+
+  <!-- ============ EDITOR ============ -->
+  <main class="view app" id="view-edit">
+    <form class="editor" id="form" autocomplete="off" novalidate>
+      <div class="notice" id="setupNotice" hidden>
+        Nejdřív vyplňte <button type="button" class="link" data-goto="settings">své údaje jako dodavatele</button>. Stačí jednou, pak se doplňují samy.
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Doklad</h2>
+          <span class="state" id="editState"></span>
+        </div>
+        <div class="grid g3">
+          <label>Číslo faktury<input name="number" inputmode="numeric"></label>
+          <label>Datum vystavení<input type="date" name="issued"></label>
+          <label>Splatnost<input type="date" name="due"></label>
+          <label class="vat-only">DUZP<input type="date" name="taxDate"></label>
+          <label>Způsob úhrady
+            <select name="payment">
+              <option value="transfer">Převodem</option>
+              <option value="cash">Hotově</option>
+              <option value="card">Kartou</option>
+            </select>
+          </label>
+          <label>Měna
+            <select name="currency">
+              <option value="CZK">CZK</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Odběratel</h2>
+          <label class="pick">Uložení
+            <select id="customerPick"><option value="">vybrat</option></select>
+          </label>
+        </div>
+        <div class="grid g3">
+          <label>IČO
+            <span class="with-btn"><input name="c_ico" inputmode="numeric" maxlength="8"><button type="button" class="btn ghost sm" data-ares="c">ARES</button></span>
+          </label>
+          <label>DIČ<input name="c_dic"></label>
+          <label class="empty-cell" aria-hidden="true"></label>
+          <label class="span3">Název / jméno<input name="c_name"></label>
+          <label class="span2">Ulice a číslo<input name="c_street"></label>
+          <label>PSČ<input name="c_zip"></label>
+          <label class="span2">Obec<input name="c_city"></label>
+          <label>Stát<input name="c_country" placeholder="Česká republika"></label>
+        </div>
+        <p class="msg" id="aresMsgC" aria-live="polite"></p>
+      </section>
+
+      <section class="panel items-panel">
+        <div class="panel-head">
+          <h2>Položky</h2>
+          <label class="check"><input type="checkbox" name="round"> Zaokrouhlit na celé</label>
+        </div>
+        <div class="items-head" aria-hidden="true"><span class="h-desc">Popis</span><span>Množ.</span><span>Jedn.</span><span>Cena/j.</span><span class="vat-only">DPH</span><span class="h-total">Celkem</span><span></span></div>
+        <div class="items" id="items"></div>
+        <button type="button" class="btn ghost sm" id="addItem">+ Přidat položku</button>
+      </section>
+
+      <section class="panel">
+        <h2>Texty</h2>
+        <div class="grid g1">
+          <label>Text nad položkami<input name="intro" placeholder="Fakturujeme vám za…"></label>
+          <label>Poznámka pod čarou<textarea name="note" rows="2" placeholder="Např. Děkuji za spolupráci."></textarea></label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn" id="save">Uložit</button>
+        <button type="button" class="btn ghost" id="print">Tisk / PDF</button>
+        <button type="button" class="btn ghost" id="newInv">Nová faktura</button>
+        <span class="msg" id="saveMsg" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <aside class="preview-wrap" aria-label="Náhled faktury">
+      <div class="preview-scale" id="previewScale">
+        <article class="sheet" id="sheet"></article>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ============ PŘEHLED ============ -->
+  <main class="view wide" id="view-list" hidden>
+    <div class="stats" id="stats"></div>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Vystavené faktury</h2>
+        <div class="row">
+          <input type="search" id="search" placeholder="Hledat číslo nebo odběratele" aria-label="Hledat">
+          <select id="filter" aria-label="Stav">
+            <option value="all">Všechny</option>
+            <option value="open">Neuhrazené</option>
+            <option value="late">Po splatnosti</option>
+            <option value="paid">Uhrazené</option>
+          </select>
+          <select id="yearFilter" aria-label="Rok"><option value="">Všechny roky</option></select>
+          <button type="button" class="btn ghost sm" id="csv">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="list">
+          <thead><tr><th>Číslo</th><th>Odběratel</th><th>Vystaveno</th><th>Splatnost</th><th class="num">Částka</th><th>Stav</th><th></th></tr></thead>
+          <tbody id="listBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="listEmpty">Zatím tu nic není. Vystavte první fakturu.</p>
+    </section>
+  </main>
+
+  <!-- ============ NASTAVENÍ ============ -->
+  <main class="view wide" id="view-settings" hidden>
+    <form id="sForm" autocomplete="off" novalidate>
+      <section class="panel">
+        <div class="panel-head"><h2>Dodavatel (vy)</h2><span class="msg ok" id="sSaved" aria-live="polite"></span></div>
+        <div class="grid g3">
+          <label>IČO
+            <span class="with-btn"><input name="ico" inputmode="numeric" maxlength="8"><button type="button" class="btn ghost sm" data-ares="s">ARES</button></span>
+          </label>
+          <label>DIČ<input name="dic" placeholder="CZ…"></label>
+          <label class="check mid"><input type="checkbox" name="vatPayer"> Jsem plátce DPH</label>
+          <label class="span3">Název / jméno<input name="name"></label>
+          <label class="span2">Ulice a číslo<input name="street"></label>
+          <label>PSČ<input name="zip"></label>
+          <label class="span2">Obec<input name="city"></label>
+          <label>Stát<input name="country" placeholder="Česká republika"></label>
+          <label class="span3">Zápis v rejstříku<input name="register" placeholder="Fyzická osoba zapsaná v živnostenském rejstříku."></label>
+          <label>E-mail<input type="email" name="email"></label>
+          <label>Telefon<input type="tel" name="phone"></label>
+          <label>Web<input name="web"></label>
+        </div>
+        <p class="msg" id="aresMsgS" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Platba</h2>
+        <div class="grid g3">
+          <label class="span2">Číslo účtu<input name="account" placeholder="123456789/0800 nebo 19-123456789/0100"></label>
+          <label>Splatnost (dní)<input type="number" name="dueDays" min="0" max="365"></label>
+          <label class="span2">IBAN<input name="iban" placeholder="dopočítá se z čísla účtu"></label>
+          <label>SWIFT / BIC<input name="swift"></label>
+        </div>
+        <p class="msg" id="accMsg" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Vzhled a číslování</h2>
+        <div class="grid g3">
+          <label>Formát čísla
+            <select name="numFormat">
+              <option value="YYYYNNN">RRRRNNN (2026001)</option>
+              <option value="YYYYNNNN">RRRRNNNN (20260001)</option>
+              <option value="YYNNNN">RRNNNN (260001)</option>
+            </select>
+          </label>
+          <label>Barva akcentu<input type="color" name="color"></label>
+          <label>Vystavil(a)<input name="issuer" placeholder="jméno na faktuře"></label>
+        </div>
+        <div class="logo-row">
+          <div class="logo-box" id="logoBox"><span>Bez loga</span></div>
+          <label class="btn ghost sm file">Nahrát logo<input type="file" id="logoFile" accept="image/*" hidden></label>
+          <button type="button" class="btn ghost sm" id="logoClear">Odebrat</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Záloha dat</h2>
+        <p class="hint">Data jsou jen v tomto prohlížeči. Občas si stáhněte zálohu. Poslouží i k přenosu na jiný počítač.</p>
+        <div class="row">
+          <button type="button" class="btn ghost" id="backup">Stáhnout zálohu (.json)</button>
+          <label class="btn ghost file">Obnovit ze zálohy<input type="file" id="restore" accept="application/json,.json" hidden></label>
+          <span class="msg" id="backupMsg" aria-live="polite"></span>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="foot">
+    Vytvořil <a href="https://ondrejskovajsa.cz/">Ondřej Skovajsa</a> · data zůstávají ve vašem prohlížeči · údaje o firmách z <a href="https://ares.gov.cz/" rel="noopener">ARES</a>
+  </footer>
+
+  <template id="itemTpl">
+    <div class="item">
+      <input class="i-desc" placeholder="Popis položky" aria-label="Popis">
+      <input class="i-qty" inputmode="decimal" aria-label="Množství" value="1">
+      <input class="i-unit" aria-label="Jednotka" placeholder="ks" list="units">
+      <input class="i-price" inputmode="decimal" aria-label="Cena za jednotku" placeholder="0">
+      <select class="i-vat vat-only" aria-label="Sazba DPH">
+        <option value="21">21 %</option>
+        <option value="12">12 %</option>
+        <option value="0">0 %</option>
+      </select>
+      <span class="i-total"></span>
+      <button type="button" class="i-del" aria-label="Odebrat položku">×</button>
+    </div>
+  </template>
+  <datalist id="units"><option value="ks"><option value="hod"><option value="den"><option value="měs"><option value="km"><option value="m²"></datalist>
+
+  <script src="qrcode.js"></script>
+  <script src="app.js?v=1"></script>
+</body>
 </html>
