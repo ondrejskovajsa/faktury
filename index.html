@@ -3,19 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Faktury – jednoduchá fakturace zdarma v prohlížeči</title>
+  <title>Faktura online zdarma s QR platbou a ARES – Faktury</title>
   <meta name="description" content="Vystavte fakturu za minutu: QR platba, doplnění firmy z ARES podle IČO, plátce i neplátce DPH, tisk do PDF a archiv faktur. Zdarma a bez registrace, data zůstávají ve vašem prohlížeči.">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Ondřej Skovajsa">
   <link rel="canonical" href="https://faktury.ondrejskovajsa.cz/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Ondřej Skovajsa">
   <meta property="og:url" content="https://faktury.ondrejskovajsa.cz/">
-  <meta property="og:title" content="Faktury – fakturace zdarma v prohlížeči">
-  <meta property="og:description" content="QR platba, ARES, DPH, PDF. Bez registrace, data zůstávají u vás.">
+  <meta property="og:title" content="Faktury – faktura online zdarma">
+  <meta property="og:description" content="QR platba, doplnění firmy z ARES, plátce i neplátce DPH, PDF. Bez registrace, data zůstávají u vás.">
+  <meta property="og:image" content="https://faktury.ondrejskovajsa.cz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://faktury.ondrejskovajsa.cz/#app",
+      "name": "Faktury",
+      "url": "https://faktury.ondrejskovajsa.cz/",
+      "description": "Vystavte fakturu za minutu: QR platba, doplnění firmy z ARES podle IČO, plátce i neplátce DPH, tisk do PDF a archiv faktur. Zdarma a bez registrace, data zůstávají ve vašem prohlížeči.",
+      "inLanguage": "cs",
+      "image": "https://faktury.ondrejskovajsa.cz/og.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ondrejskovajsa.cz/#ja",
+        "name": "Ondřej Skovajsa",
+        "url": "https://ondrejskovajsa.cz/"
+      },
+      "isAccessibleForFree": true,
+      "featureList": [
+        "QR platba (SPD) na faktuře",
+        "Doplnění firmy z ARES podle IČO",
+        "Plátce i neplátce DPH",
+        "Tisk a uložení do PDF",
+        "Přehled faktur a stav úhrady",
+        "Export CSV a záloha JSON"
+      ],
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Windows, macOS, Android, iOS",
+      "browserRequirements": "Moderní prohlížeč (Chrome, Edge, Firefox, Safari)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CZK"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://faktury.ondrejskovajsa.cz/#faq",
+      "inLanguage": "cs",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Je vystavení faktury opravdu zdarma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. Faktury jsou zdarma, bez registrace a bez omezení počtu faktur. Nemusíte zakládat účet, stačí otevřít stránku a vyplnit fakturu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak funguje QR platba na faktuře?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na faktuře se vytiskne QR kód ve formátu QR Platba, který odběratel naskenuje v bankovní aplikaci a platba se mu vyplní sama (účet, částka, variabilní symbol). IBAN se dopočítá z českého čísla účtu včetně kontroly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Umí aplikace doplnit firmu podle IČO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. Po zadání IČO se název a adresa dodavatele i odběratele doplní z registru ARES."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hodí se i pro neplátce DPH?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. Můžete fakturovat jako neplátce i jako plátce DPH se sazbami 21, 12 a 0 %, včetně rekapitulace DPH a data zdanitelného plnění."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak fakturu uložím do PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tlačítkem pro tisk a v dialogu tisku zvolte „Uložit jako PDF“. Fakturu pak můžete poslat e-mailem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kde jsou moje faktury uložené?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jen ve vašem prohlížeči, nikam se neodesílají. Pro jistotu si můžete stáhnout zálohu (JSON) a přehled exportovat do CSV."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="top">
@@ -213,6 +315,34 @@
       </section>
     </form>
   </main>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Časté otázky</h2>
+      <details>
+        <summary>Je vystavení faktury opravdu zdarma?</summary>
+        <p>Ano. Faktury jsou zdarma, bez registrace a bez omezení počtu faktur. Nemusíte zakládat účet, stačí otevřít stránku a vyplnit fakturu.</p>
+      </details>
+      <details>
+        <summary>Jak funguje QR platba na faktuře?</summary>
+        <p>Na faktuře se vytiskne QR kód ve formátu QR Platba, který odběratel naskenuje v bankovní aplikaci a platba se mu vyplní sama (účet, částka, variabilní symbol). IBAN se dopočítá z českého čísla účtu včetně kontroly.</p>
+      </details>
+      <details>
+        <summary>Umí aplikace doplnit firmu podle IČO?</summary>
+        <p>Ano. Po zadání IČO se název a adresa dodavatele i odběratele doplní z registru ARES.</p>
+      </details>
+      <details>
+        <summary>Hodí se i pro neplátce DPH?</summary>
+        <p>Ano. Můžete fakturovat jako neplátce i jako plátce DPH se sazbami 21, 12 a 0 %, včetně rekapitulace DPH a data zdanitelného plnění.</p>
+      </details>
+      <details>
+        <summary>Jak fakturu uložím do PDF?</summary>
+        <p>Tlačítkem pro tisk a v dialogu tisku zvolte „Uložit jako PDF“. Fakturu pak můžete poslat e-mailem.</p>
+      </details>
+      <details>
+        <summary>Kde jsou moje faktury uložené?</summary>
+        <p>Jen ve vašem prohlížeči, nikam se neodesílají. Pro jistotu si můžete stáhnout zálohu (JSON) a přehled exportovat do CSV.</p>
+      </details>
+  </section>
 
   <footer class="foot">
     Vytvořil <a href="https://ondrejskovajsa.cz/">Ondřej Skovajsa</a> · data zůstávají ve vašem prohlížeči · údaje o firmách z <a href="https://ares.gov.cz/" rel="noopener">ARES</a>
