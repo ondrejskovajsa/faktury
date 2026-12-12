@@ -2,6 +2,8 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
+  <script src="jazyk-en.js?v=4e41d76"></script>
+  <script src="jazyk.js?v=c8a0e71"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Faktura online zdarma s QR platbou a ARES – Faktury</title>
   <meta name="description" content="Vystavte fakturu za minutu: QR platba, doplnění firmy z ARES podle IČO, plátce i neplátce DPH, tisk do PDF a archiv faktur. Zdarma a bez registrace, data zůstávají ve vašem prohlížeči.">
@@ -23,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -121,7 +123,9 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="https://ondrejskovajsa.cz/">← ondrejskovajsa.cz</a>
+    <div class="top-radek" data-jazyk-misto>
+      <a class="brand" href="https://ondrejskovajsa.cz/">← ondrejskovajsa.cz</a>
+    </div>
     <div class="top-row">
       <h1>Faktury</h1>
       <nav class="tabs" aria-label="Sekce">
@@ -366,6 +370,6 @@
   <datalist id="units"><option value="ks"><option value="hod"><option value="den"><option value="měs"><option value="km"><option value="m²"></datalist>
 
   <script src="qrcode.js"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -295,7 +295,7 @@ function validate() {
 }
 function saveInvoice() {
   const errs = validate();
-  if (errs.length) { flash($('#saveMsg'), 'Nelze uložit: ' + errs.join(', ') + '.', 'err', 6000); return false; }
+  if (errs.length) { flash($('#saveMsg'), (window.T ? T('Nelze uložit: ', 'Cannot save: ') + errs.map((e) => T(e)).join(', ') : 'Nelze uložit: ' + errs.join(', ')) + '.', 'err', 6000); return false; }
   cur.items = cur.items.filter(i => i.desc || num(i.price));
   if (!cur.id) { cur.id = uid(); cur.created = new Date().toISOString(); }
   // údaje dodavatele se uloží do faktury, aby se stará faktura nezměnila po úpravě nastavení
